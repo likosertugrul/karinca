@@ -142,5 +142,5 @@ Açık sorular varsayılan değerlerle özellik olarak yapılıyor (bkz. `docs/a
 > Ödeme ve SMS sağlayıcısı Cem abinin mevcut anlaşmalarına göre değişebilir.
 
 ## Yayın
-- [x] GitHub'a gönderildi (`likosertugrul/kar-nca`), Vercel uyumu: migration + ilk seed dağıtımda, görseller Postgres'te, günlük cron (`docs/yayin.md`)
+- [x] GitHub'a gönderildi (`likosertugrul/karinca`), Vercel uyumu: migration + ilk seed dağıtımda, görseller Postgres'te, günlük cron (`docs/yayin.md`)
 - [ ] Vercel projesi, Neon veritabanı, ortam değişkenleri, Cloudflare DNS (kullanıcı yapacak, adımlar `docs/yayin.md`)

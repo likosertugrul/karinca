@@ -1,9 +1,9 @@
 # Yayına alma: Vercel + Neon + Cloudflare alan adı
 
-Kod: `github.com/likosertugrul/kar-nca` (main dalı). Her push Vercel'de yeni dağıtım başlatır.
+Kod: `github.com/likosertugrul/karinca` (main dalı). Her push Vercel'de yeni dağıtım başlatır.
 
 ## 1. Vercel projesi
-1. vercel.com → **Add New → Project** → GitHub'dan `kar-nca`'yı seç → **Import**. Ayarlara dokunma (Next.js otomatik tanınır). Build komutu `package.json`'daki `vercel-build`: önce migration, veritabanı boşsa seed, sonra `next build`.
+1. vercel.com → **Add New → Project** → GitHub'dan `karinca`'yı seç → **Import**. Ayarlara dokunma (Next.js otomatik tanınır). Build komutu `package.json`'daki `vercel-build`: önce migration, veritabanı boşsa seed, sonra `next build`.
 2. İlk dağıtım veritabanı olmadan başarısız olabilir, sorun değil. 2. adımdan sonra yeniden dağıt.
 
 ## 2. Veritabanı (Neon, ücretsiz katman)
