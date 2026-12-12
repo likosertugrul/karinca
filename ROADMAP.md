@@ -70,7 +70,8 @@ Açık sorular varsayılan değerlerle özellik olarak yapılıyor (bkz. `docs/a
 - [ ] Kapora şimdilik IBAN ile manuel (`settings.booking.depositMethod`). Online kapora Faz 4'teki ödeme sağlayıcısıyla gelecek. Demo modunda `/randevu/yonet/<token>/odeme` sahte ödeme ekranı var.
 - [ ] Cem abiden: IBAN ve hesap sahibi, gerçek süreler, kapora tutarları, sanatçı listesi
 - [ ] Yayın öncesi: cron'u kur (ör. 15 dakikada bir `GET /api/cron/randevu`, `Authorization: Bearer $CRON_SECRET`), SMS sağlayıcısı (Netgsm / İleti Merkezi), referans görseller için nesne depolama (R2/S3)
-- [ ] Panelde çalışma saati, izin ve manuel randevu ekleme (Faz 6)
+- [x] Panelde stüdyo ve sanatçı çalışma saatleri, kapalı günler ve izinler (2026-12-12)
+- [ ] Panelden manuel randevu ekleme (Faz 6)
 
 ## Faz 4: Mağaza (Trendyol'dan geçiş), kısmen
 
@@ -104,6 +105,8 @@ Açık sorular varsayılan değerlerle özellik olarak yapılıyor (bkz. `docs/a
 - [ ] YouTube videoları, Instagram ve TikTok bağlantıları
 
 ## Faz 6: Yönetim paneli
+- [x] Panel sekmeleri: Mağaza (ürün, seçenek, fiyat, stok, satışa aç/kaldır), Sanatçılar (ekle, düzenle, sırala, pasif yap, hesap bağla, saat, izin), Stüdyo (saatler, kapalı günler, randevu kuralları, IBAN, kargo, adres)
+- [ ] Ürün fotoğrafı yükleme, hizmet (fiyat/süre/kapora) yönetimi
 - [ ] Randevu takvimi (gün/hafta), manuel randevu ekleme (DM'den gelenler için). Talep onaylama ve kapora işaretleme Faz 3'te `/panel`'de var.
 - [ ] Ürün, stok ve sipariş yönetimi
 - [ ] Portföy yükleme (stil etiketiyle)
@@ -137,3 +140,7 @@ Açık sorular varsayılan değerlerle özellik olarak yapılıyor (bkz. `docs/a
 | Hosting | Vercel | |
 
 > Ödeme ve SMS sağlayıcısı Cem abinin mevcut anlaşmalarına göre değişebilir.
+
+## Yayın
+- [x] GitHub'a gönderildi (`likosertugrul/kar-nca`), Vercel uyumu: migration + ilk seed dağıtımda, görseller Postgres'te, günlük cron (`docs/yayin.md`)
+- [ ] Vercel projesi, Neon veritabanı, ortam değişkenleri, Cloudflare DNS (kullanıcı yapacak, adımlar `docs/yayin.md`)
