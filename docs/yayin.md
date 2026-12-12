@@ -11,6 +11,13 @@ Kod: `github.com/likosertugrul/karinca` (main dalı). Her push Vercel'de yeni da
 2. Vercel `DATABASE_URL` ve `DATABASE_URL_UNPOOLED` değişkenlerini kendisi ekler.
 3. Proje → **Settings → Functions → Region**: Frankfurt (`fra1`). Veritabanıyla aynı bölge olsun, yoksa sayfalar yavaşlar.
 
+### Neon yerine Supabase
+Supabase de Postgres, kodda değişiklik gerekmez. Supabase → proje → **Connect** penceresinden:
+- `DATABASE_URL` = **Transaction pooler** adresi (port `6543`)
+- `DATABASE_URL_UNPOOLED` = **Session pooler** adresi (port `5432`). "Direct connection" adresini kullanma: yalnızca IPv6, Vercel'den bağlanamıyor.
+- Şifredeki özel karakterleri adreste URL-kodla (ör. `@` → `%40`).
+- Ücretsiz Supabase projesi bir süre kullanılmazsa duraklatılabiliyor. Neon ise boşta uyuyup ilk istekte kendiliğinden uyanıyor.
+
 ## 3. Ortam değişkenleri (Settings → Environment Variables)
 | Ad | Değer |
 |---|---|
