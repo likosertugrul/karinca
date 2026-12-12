@@ -1,0 +1,47 @@
+/* Hero açılış koreografisi. Süreler: karınca 0–1.6s, stencil izi 0.5s, mürekkep 0.9–1.9s */
+
+.hero-ant .ant-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-draw 1.6s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.hero-ant .ant-line:nth-child(n + 7) {
+  animation-delay: 0.25s;
+}
+
+.hero-stencil {
+  opacity: 0;
+  animation: hero-fade 0.5s ease-out 0.35s forwards;
+}
+
+.hero-ink {
+  clip-path: inset(-0.4em 100% -0.4em 0);
+  animation: hero-ink 1s cubic-bezier(0.7, 0, 0.2, 1) 0.9s forwards;
+}
+
+@keyframes hero-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hero-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hero-ink {
+  to {
+    clip-path: inset(-0.4em 0 -0.4em 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ant .ant-line,
+  .hero-stencil,
+  .hero-ink {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    clip-path: none;
+  }
+}
