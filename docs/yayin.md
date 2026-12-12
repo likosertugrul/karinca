@@ -1,4 +1,4 @@
-# Yayına alma: Vercel + Neon + Cloudflare alan adı
+# Yayına alma: Vercel + Supabase + Cloudflare alan adı
 
 Kod: `github.com/likosertugrul/karinca` (main dalı). Her push Vercel'de yeni dağıtım başlatır.
 
@@ -6,17 +6,26 @@ Kod: `github.com/likosertugrul/karinca` (main dalı). Her push Vercel'de yeni da
 1. vercel.com → **Add New → Project** → GitHub'dan `karinca`'yı seç → **Import**. Ayarlara dokunma (Next.js otomatik tanınır). Build komutu `package.json`'daki `vercel-build`: önce migration, veritabanı boşsa seed, sonra `next build`.
 2. İlk dağıtım veritabanı olmadan başarısız olabilir, sorun değil. 2. adımdan sonra yeniden dağıt.
 
-## 2. Veritabanı (Neon, ücretsiz katman)
-1. Proje → **Storage → Create Database → Neon** → bölge olarak **Frankfurt (eu-central-1)** seç → projeye bağla.
-2. Vercel `DATABASE_URL` ve `DATABASE_URL_UNPOOLED` değişkenlerini kendisi ekler.
-3. Proje → **Settings → Functions → Region**: Frankfurt (`fra1`). Veritabanıyla aynı bölge olsun, yoksa sayfalar yavaşlar.
+## 2. Veritabanı (Supabase)
+1. Supabase'de proje aç (ya da mevcut projeyi kullan). Bölge: **Frankfurt (eu-central-1)**.
+2. Proje → **Connect** penceresinden iki adresi al ve Vercel'e ortam değişkeni olarak gir:
+   - `DATABASE_URL` = **Transaction pooler** adresi (port `6543`)
+   - `DATABASE_URL_UNPOOLED` = **Session pooler** adresi (port `5432`)
+   - "Direct connection" adresini kullanma: yalnızca IPv6, Vercel'den bağlanamıyor.
+   - Adresteki `[YOUR-PASSWORD]` yerine veritabanı şifresini yaz. Şifrede özel karakter varsa URL-kodla (ör. `@` → `%40`).
+3. Vercel → **Settings → Functions → Region**: Frankfurt (`fra1`). Veritabanıyla aynı bölge olsun, yoksa sayfalar yavaşlar.
+4. Tabloları elle kurma: dağıtımda migration kendisi çalışır, veritabanı boşsa örnek sanatçı, hizmet ve ürünler eklenir.
 
-### Neon yerine Supabase
-Supabase de Postgres, kodda değişiklik gerekmez. Supabase → proje → **Connect** penceresinden:
-- `DATABASE_URL` = **Transaction pooler** adresi (port `6543`)
-- `DATABASE_URL_UNPOOLED` = **Session pooler** adresi (port `5432`). "Direct connection" adresini kullanma: yalnızca IPv6, Vercel'den bağlanamıyor.
-- Şifredeki özel karakterleri adreste URL-kodla (ör. `@` → `%40`).
-- Ücretsiz Supabase projesi bir süre kullanılmazsa duraklatılabiliyor. Neon ise boşta uyuyup ilk istekte kendiliğinden uyanıyor.
+Not: Ücretsiz Supabase projesi bir hafta kullanılmazsa duraklatılır. Supabase panelinden "Restore" ile geri açılır, veri kaybolmaz.
+
+Neon da olur: Vercel → **Storage → Neon**, iki adresi kendisi ekler.
+
+## İş büyüyünce
+Supabase zaten gerçek bir Postgres; veritabanını değiştirmek gerekmez. Ciddi kullanıma geçerken:
+- Supabase **Pro** plana geç: duraklatma kalkar, günlük yedek gelir.
+- `DEMO_MODE`'u sil: e-posta doğrulaması ve gerçek ödeme devreye girer. `RESEND_API_KEY` (e-posta) ve ödeme sağlayıcısı (iyzico/PayTR) gerekir.
+- Referans görselleri ve ürün fotoğraflarını veritabanından Supabase Storage ya da R2'ye taşı.
+- KVKK: veriler yurt dışında (Frankfurt) duruyor. Aydınlatma metnine yurt dışı aktarımını yaz, hukukçuya kontrol ettir.
 
 ## 3. Ortam değişkenleri (Settings → Environment Variables)
 | Ad | Değer |

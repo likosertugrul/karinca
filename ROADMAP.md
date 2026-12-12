@@ -143,4 +143,4 @@ Açık sorular varsayılan değerlerle özellik olarak yapılıyor (bkz. `docs/a
 
 ## Yayın
 - [x] GitHub'a gönderildi (`likosertugrul/karinca`), Vercel uyumu: migration + ilk seed dağıtımda, görseller Postgres'te, günlük cron (`docs/yayin.md`)
-- [ ] Vercel projesi, Neon veritabanı, ortam değişkenleri, Cloudflare DNS (kullanıcı yapacak, adımlar `docs/yayin.md`)
+- [ ] Vercel projesi, Supabase veritabanı, ortam değişkenleri, Cloudflare DNS (kullanıcı yapacak, adımlar `docs/yayin.md`)
