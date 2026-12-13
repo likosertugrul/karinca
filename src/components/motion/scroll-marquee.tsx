@@ -9,15 +9,20 @@ import { cn } from "@/lib/utils";
 /**
  * Konser afişi bandı: iki sıra dev yazı, kaydırdıkça zıt yönlere kayar.
  * Hızlı kaydırınca hafifçe eğilir (skew). Ayraçlar küçük karıncalar.
+ *
+ * Kayma miktarı sabit pikseldir (DRIFT). Yüzde vermeyin: şerit çok geniş (kelimeler 3 kez tekrar),
+ * %30 kaydırmanın iki katı hızla akıyordu ve iki sıra zıt yönde gidince baş döndürüyordu.
+ * DRIFT ≈ 280 px, bandın ekrandan geçtiği ~1300 px kaydırmaya yayılır: sayfanın ~1/5 hızı.
  */
+const DRIFT = 280;
 export function ScrollMarquee({ words }: { words: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress, scrollY } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const velocity = useSpring(useVelocity(scrollY), { damping: 40, stiffness: 300 });
-  const skew = useTransform(velocity, [-2500, 0, 2500], [6, 0, -6], { clamp: true });
-  const xA = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
-  const xB = useTransform(scrollYProgress, [0, 1], ["-30%", "0%"]);
+  const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 200 });
+  const skew = useTransform(velocity, [-3000, 0, 3000], [2.5, 0, -2.5], { clamp: true });
+  const xA = useTransform(scrollYProgress, [0, 1], [0, -DRIFT]);
+  const xB = useTransform(scrollYProgress, [0, 1], [-DRIFT, 0]);
 
   const row = (outlineEven: boolean) =>
     Array.from({ length: 3 }).flatMap((_, k) =>
