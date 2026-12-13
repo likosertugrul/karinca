@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
-import { OpenAdminBanner } from "@/components/panel/open-admin";
 import { PanelNav } from "@/components/panel/panel-nav";
-import { openAdminActive } from "@/lib/demo";
 import { requireStaff } from "@/lib/panel/auth";
-import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: { default: "Panel", template: "%s · Panel · Karınca Tattoo" }, robots: { index: false, follow: false } };
 
@@ -23,11 +20,6 @@ export default function PanelLayout({ children }: { children: ReactNode }) {
 
 async function Nav() {
   await connection();
-  const [staff, s] = await Promise.all([requireStaff(), getSettings()]);
-  return (
-    <>
-      {staff.isAdmin && openAdminActive(s.features) && <OpenAdminBanner />}
-      <PanelNav isAdmin={staff.isAdmin} name={staff.user.name.split(" ")[0]} />
-    </>
-  );
+  const staff = await requireStaff();
+  return <PanelNav isAdmin={staff.isAdmin} name={staff.user.name.split(" ")[0]} />;
 }

@@ -81,7 +81,7 @@ export type SiteSettings = {
     trendyolSync: boolean;
     /**
      * GEÇİCİ: Yeni kayıt olan herkes yönetici olur (Cem abinin ilk girişi için).
-     * Yalnızca demo modunda çalışır. Panelin üstündeki uyarıdan kapatılır. Yayından önce kapalı olmalı.
+     * Yalnızca demo modunda çalışır. Panel → Stüdyo sekmesinin altından kapatılır. Yayından önce kapalı olmalı.
      */
     openAdminSignup: boolean;
   };

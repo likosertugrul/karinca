@@ -23,7 +23,7 @@ Neon da olur: Vercel → **Storage → Neon**, iki adresi kendisi ekler.
 ## İş büyüyünce
 Supabase zaten gerçek bir Postgres; veritabanını değiştirmek gerekmez. Ciddi kullanıma geçerken:
 - Supabase **Pro** plana geç: duraklatma kalkar, günlük yedek gelir.
-- Demo sırasında "kayıt olan herkes yönetici" ayarı açık gelir (Cem abinin ilk girişi için). Gereken kişiler hesap açınca panelin üstündeki uyarıdan kapat. `DEMO_MODE` silinince kendiliğinden kapanır.
+- Demo sırasında "kayıt olan herkes yönetici" ayarı açık gelir (Cem abinin ilk girişi için). Gereken kişiler hesap açınca Panel → Stüdyo sekmesinin en altından kapat. `DEMO_MODE` silinince kendiliğinden kapanır.
 - `DEMO_MODE`'u sil: e-posta doğrulaması ve gerçek ödeme devreye girer. `RESEND_API_KEY` (e-posta) ve ödeme sağlayıcısı (iyzico/PayTR) gerekir.
 - Referans görselleri ve ürün fotoğraflarını veritabanından Supabase Storage ya da R2'ye taşı.
 - KVKK: veriler yurt dışında (Frankfurt) duruyor. Aydınlatma metnine yurt dışı aktarımını yaz, hukukçuya kontrol ettir.
