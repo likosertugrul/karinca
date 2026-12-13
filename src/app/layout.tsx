@@ -6,6 +6,7 @@ import { CookieNotice } from "@/components/site/cookie-notice";
 import { Footer } from "@/components/site/footer";
 import { MobileCta } from "@/components/site/mobile-cta";
 import { Navbar } from "@/components/site/navbar";
+import { openPanelActive } from "@/lib/demo";
 import { getSettings } from "@/lib/settings";
 import "./globals.css";
 
@@ -55,7 +56,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           İçeriğe geç
         </a>
-        <Navbar />
+        <Navbar openPanel={openPanelActive(settings.features)} />
         {/* Adrese göre değişen dekor: dinamik rotalarda prerender'ı bloklamasın */}
         <Suspense fallback={null}>
           <AntTrail />

@@ -86,11 +86,12 @@ export async function saveStudio(_prev: ActionState, form: FormData): Promise<Ac
   return { ok: true, message: "Stüdyo bilgileri kaydedildi." };
 }
 
-/** GEÇİCİ: "kayıt olan herkes yönetici" ayarını açar/kapatır (Stüdyo sekmesi). */
-export async function setOpenAdminSignup(on: boolean): Promise<ActionState> {
+/** GEÇİCİ demo ayarlarını açar/kapatır (Stüdyo sekmesinin altı): kayıt olan herkes yönetici, girişsiz panel. */
+export async function setDemoFeature(key: "openAdminSignup" | "openPanel", on: boolean): Promise<ActionState> {
   await requireAdmin();
+  if (key !== "openAdminSignup" && key !== "openPanel") return { error: "Bilinmeyen ayar." };
   const cur = (await getSettings()).features;
-  await save("features", { ...cur, openAdminSignup: on });
+  await save("features", { ...cur, [key]: on });
   revalidatePath("/panel", "layout");
   return { ok: true };
 }

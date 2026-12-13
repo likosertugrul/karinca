@@ -14,7 +14,7 @@ import { NAV_LINKS } from "./nav-links";
 /**
  * Sade, sabit navbar. Mobilde tam ekran menü (navbar.gallery → "Full Screen").
  */
-export function Navbar() {
+export function Navbar({ openPanel = false }: { openPanel?: boolean }) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -56,7 +56,7 @@ export function Navbar() {
           ))}
         </ul>
 
-        <PanelLink className="hidden md:flex" />
+        <PanelLink openPanel={openPanel} className="hidden md:flex" />
         <AccountLink className="ml-auto md:ml-0" />
         <CartLink className="-ml-2" />
 
@@ -93,7 +93,7 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <PanelLink onNavigate={() => setOpen(false)} className="mt-6 text-base" />
+          <PanelLink openPanel={openPanel} onNavigate={() => setOpen(false)} className="mt-6 text-base" />
           <Link
             href="/randevu"
             onClick={() => setOpen(false)}

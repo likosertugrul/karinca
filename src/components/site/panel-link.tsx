@@ -12,10 +12,13 @@ export function useIsStaff() {
   return role === "admin" || role === "artist";
 }
 
-/** Navbar'da stüdyo paneline bağlantı. Yalnızca personel görür. */
-export function PanelLink({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
+/**
+ * Navbar'da stüdyo paneline bağlantı. Personel görür.
+ * GEÇİCİ (demo): panel girişsiz açıkken (`openPanel`) herkes görür.
+ */
+export function PanelLink({ className, onNavigate, openPanel = false }: { className?: string; onNavigate?: () => void; openPanel?: boolean }) {
   const staff = useIsStaff();
-  if (!staff) return null;
+  if (!staff && !openPanel) return null;
   return (
     <Link
       href="/panel"

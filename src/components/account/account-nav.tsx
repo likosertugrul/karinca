@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
 import { Ant } from "@/components/brand/ant";
 import { useIsStaff } from "@/components/site/panel-link";
+import { authClient } from "@/lib/auth/client";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
@@ -55,7 +57,30 @@ export function AccountNav() {
             </Link>
           </li>
         )}
+        <li className={cn(!staff && "lg:mt-4 lg:border-t lg:border-kemik/10 lg:pt-4")}>
+          <SignOutLink />
+        </li>
       </ul>
     </nav>
+  );
+}
+
+function SignOutLink() {
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
+  return (
+    <button
+      type="button"
+      disabled={pending}
+      onClick={async () => {
+        setPending(true);
+        await authClient.signOut();
+        router.replace("/");
+        router.refresh();
+      }}
+      className="flex items-center gap-2 px-3 py-3 text-sm font-semibold tracking-[0.06em] whitespace-nowrap text-kemik/60 uppercase transition-colors [font-variation-settings:'wdth'_75] hover:text-kemik lg:py-2.5 lg:pl-6"
+    >
+      {pending ? "Çıkış yapılıyor…" : "Çıkış yap"}
+    </button>
   );
 }

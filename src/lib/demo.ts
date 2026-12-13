@@ -16,3 +16,11 @@ export function isDemo() {
 export function openAdminActive(features: { openAdminSignup?: boolean } | null | undefined) {
   return isDemo() && features?.openAdminSignup !== false;
 }
+
+/**
+ * GEÇİCİ: panel girişsiz açık mı? Yalnızca demo modunda geçerlidir,
+ * DEMO_MODE kapanınca ayar ne olursa olsun kapanır.
+ */
+export function openPanelActive(features: { openPanel?: boolean } | null | undefined) {
+  return isDemo() && features?.openPanel !== false;
+}

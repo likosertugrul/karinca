@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { PaperCard } from "@/components/panel/admin-ui";
-import { OpenAdminToggle } from "@/components/panel/open-admin";
-import { isDemo, openAdminActive } from "@/lib/demo";
+import { DemoToggles } from "@/components/panel/open-admin";
+import { isDemo, openAdminActive, openPanelActive } from "@/lib/demo";
 import { TimeOffForm, TimeOffRemove } from "@/components/panel/artist-forms";
 import { BookingForm, HoursForm, ShopSettingsForm, StudioInfoForm } from "@/components/panel/studio-forms";
 import { formatDayLong, istanbulDate } from "@/lib/booking/time";
@@ -80,8 +80,8 @@ async function StudioAdmin() {
       </div>
 
       {isDemo() && (
-        <PaperCard title="Demo: kayıt olan herkes yönetici" aside="Geçici">
-          <OpenAdminToggle on={openAdminActive(s.features)} />
+        <PaperCard title="Demo: geçici ayarlar" aside="Yayından önce ikisi de kapalı olmalı">
+          <DemoToggles value={{ openPanel: openPanelActive(s.features), openAdminSignup: openAdminActive(s.features) }} />
         </PaperCard>
       )}
     </div>

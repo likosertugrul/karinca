@@ -84,6 +84,11 @@ export type SiteSettings = {
      * Yalnızca demo modunda çalışır. Panel → Stüdyo sekmesinin altından kapatılır. Yayından önce kapalı olmalı.
      */
     openAdminSignup: boolean;
+    /**
+     * GEÇİCİ: Panel girişsiz açık (Cem abiye sunum için). Oturumu olmayan ziyaretçi yönetici gibi girer.
+     * Yalnızca demo modunda çalışır. Panel → Stüdyo sekmesinin altından kapatılır. Yayından önce kapalı olmalı.
+     */
+    openPanel: boolean;
   };
 };
 
@@ -122,7 +127,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   legal: { controllerName: null, taxInfo: null, kvkkEmail: null },
   shop: { shippingKurus: 4990, freeShippingOverKurus: 50000, pickupEnabled: true },
   spotifyPlaylistUrl: null,
-  features: { trendyolSync: true, openAdminSignup: true },
+  features: { trendyolSync: true, openAdminSignup: true, openPanel: true },
 };
 
 export const DAY_NAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"] as const;
