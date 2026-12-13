@@ -85,3 +85,12 @@ export async function saveStudio(_prev: ActionState, form: FormData): Promise<Ac
   });
   return { ok: true, message: "Stüdyo bilgileri kaydedildi." };
 }
+
+/** GEÇİCİ: "kayıt olan herkes yönetici" ayarını açar/kapatır (panel üstündeki uyarı). */
+export async function setOpenAdminSignup(on: boolean): Promise<ActionState> {
+  await requireAdmin();
+  const cur = (await getSettings()).features;
+  await save("features", { ...cur, openAdminSignup: on });
+  revalidatePath("/panel", "layout");
+  return { ok: true };
+}

@@ -8,3 +8,11 @@
 export function isDemo() {
   return process.env.DEMO_MODE === "1";
 }
+
+/**
+ * GEÇİCİ: "kayıt olan herkes yönetici" açık mı? Yalnızca demo modunda geçerlidir,
+ * DEMO_MODE kapanınca ayar ne olursa olsun kapanır.
+ */
+export function openAdminActive(features: { openAdminSignup?: boolean } | null | undefined) {
+  return isDemo() && features?.openAdminSignup !== false;
+}

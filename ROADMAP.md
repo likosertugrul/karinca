@@ -143,4 +143,5 @@ Açık sorular varsayılan değerlerle özellik olarak yapılıyor (bkz. `docs/a
 
 ## Yayın
 - [x] GitHub'a gönderildi (`likosertugrul/karinca`), Vercel uyumu: migration + ilk seed dağıtımda, görseller Postgres'te, günlük cron (`docs/yayin.md`)
-- [ ] Vercel projesi, Supabase veritabanı, ortam değişkenleri, Cloudflare DNS (kullanıcı yapacak, adımlar `docs/yayin.md`)
+- [x] Vercel projesi, Supabase veritabanı, ortam değişkenleri, Cloudflare DNS: canlı adres `karinca.likosertugrul.com`
+- [ ] **UNUTMA: "Kayıt olan herkes yönetici" açık (2026-12-13'ten beri, Cem abinin ilk girişi için).** Cem abi hesap açınca panelin üstündeki uyarıdan **Kapat**. Bu arada açılan yabancı hesap varsa rolünü düşür. `DEMO_MODE` silinince kendiliğinden kapanır ama yayından önce panelde de kapalı olduğundan emin ol.

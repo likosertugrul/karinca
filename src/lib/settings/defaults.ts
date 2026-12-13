@@ -79,6 +79,11 @@ export type SiteSettings = {
   features: {
     /** Geçiş döneminde Trendyol stok senkronizasyonu (arka planda). Sitede Trendyol'a link verilmez. */
     trendyolSync: boolean;
+    /**
+     * GEÇİCİ: Yeni kayıt olan herkes yönetici olur (Cem abinin ilk girişi için).
+     * Yalnızca demo modunda çalışır. Panelin üstündeki uyarıdan kapatılır. Yayından önce kapalı olmalı.
+     */
+    openAdminSignup: boolean;
   };
 };
 
@@ -117,7 +122,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   legal: { controllerName: null, taxInfo: null, kvkkEmail: null },
   shop: { shippingKurus: 4990, freeShippingOverKurus: 50000, pickupEnabled: true },
   spotifyPlaylistUrl: null,
-  features: { trendyolSync: true },
+  features: { trendyolSync: true, openAdminSignup: true },
 };
 
 export const DAY_NAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"] as const;

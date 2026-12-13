@@ -5,7 +5,7 @@ import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { eq } from "drizzle-orm";
 import * as schema from "@/lib/db/schema";
-import { isDemo } from "@/lib/demo";
+import { isDemo, openAdminActive } from "@/lib/demo";
 import { sendEmail } from "@/lib/email";
 import { resetPasswordMail, verifyEmailMail } from "@/lib/email/templates";
 import { LEGAL_VERSIONS } from "@/lib/legal/versions";
@@ -39,6 +39,13 @@ export function buildAuth(db: AnyDb) {
     if (isAdminEmail(user.email)) {
       await db.update(schema.users).set({ role: "admin" }).where(eq(schema.users.id, user.id));
     }
+  };
+
+  /** GEÇİCİ (demo): panelden kapatılana kadar yeni kayıtlar yönetici olur. Ayar önbelleksiz okunur. */
+  const grantAdminIfOpen = async (user: { id: string }) => {
+    const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "features"));
+    if (!openAdminActive(row?.value as { openAdminSignup?: boolean } | undefined)) return;
+    await db.update(schema.users).set({ role: "admin" }).where(eq(schema.users.id, user.id));
   };
 
   return betterAuth({
@@ -116,6 +123,7 @@ export function buildAuth(db: AnyDb) {
               source: ctx?.path?.startsWith("/callback") ? "google" : "kayit",
             });
             if (user.emailVerified) await grantAdminIfListed(user);
+            await grantAdminIfOpen(user);
           },
         },
         update: {
