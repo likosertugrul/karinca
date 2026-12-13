@@ -102,7 +102,8 @@ Açık sorular varsayılan değerlerle özellik olarak yapılıyor (bkz. `docs/a
 - [ ] Footer'da "Stüdyoda şu an çalan" Spotify embed'i (Cem'in listesi, çerez onayına bağlı)
 - [ ] Piercing rehberi ve bakım (aftercare) sayfaları. SEO için önemli.
 - [ ] SSS, stüdyo hakkında, iletişim ve harita
-- [ ] YouTube videoları, Instagram ve TikTok bağlantıları
+- [x] Ürün sayfasında YouTube videosu (panelden bağlantı yapıştırılır, tıklanınca yüklenir) (2026-12-14)
+- [ ] YouTube videoları hizmet ve bakım sayfalarında da; Instagram ve TikTok bağlantıları
 
 ## Faz 6: Yönetim paneli
 - [x] Panel sekmeleri: Mağaza (ürün, seçenek, fiyat, stok, satışa aç/kaldır), Sanatçılar (ekle, düzenle, sırala, pasif yap, hesap bağla, saat, izin), Stüdyo (saatler, kapalı günler, randevu kuralları, IBAN, kargo, adres)

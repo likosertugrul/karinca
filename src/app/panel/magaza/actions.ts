@@ -7,6 +7,7 @@ import { getDb, schema } from "@/lib/db";
 import { productCategory, type ProductCategory } from "@/lib/db/schema";
 import { requireAdmin } from "@/lib/panel/auth";
 import { parseInt0, parseLira, slugify, text, type ActionState } from "@/lib/panel/form";
+import { checkYouTubeVideo, parseYouTubeId } from "@/lib/youtube";
 
 /** Mağaza yönetimi. Her işlem yöneticiyi yeniden kontrol eder ve vitrinin önbelleğini tazeler. */
 
@@ -35,15 +36,40 @@ async function uniqueSlug(base: string, exceptId?: string) {
   return `${root}-${Date.now().toString(36)}`;
 }
 
-function productFields(form: FormData): { error: ActionState } | { data: { name: string; category: ProductCategory; material: string | null; description: string | null; priceKurus: number | null } } {
+type ProductData = {
+  name: string;
+  category: ProductCategory;
+  material: string | null;
+  description: string | null;
+  priceKurus: number | null;
+  youtubeId: string | null;
+  youtubeTitle: string | null;
+};
+
+/** Video alanı: boş = video yok. Bağlantı YouTube'da doğrulanır, başlığı da oradan alınır. */
+async function videoFields(form: FormData): Promise<{ error: ActionState } | { data: Pick<ProductData, "youtubeId" | "youtubeTitle"> }> {
+  const raw = text(form.get("video"), 300);
+  if (!raw) return { data: { youtubeId: null, youtubeTitle: null } };
+  const id = parseYouTubeId(raw);
+  if (!id) return { error: { field: "video", error: "Bu bir YouTube video bağlantısı değil. Videonun adresini kopyalayıp yapıştır." } };
+  const check = await checkYouTubeVideo(id);
+  if (check === "yok") return { error: { field: "video", error: "Bu video bulunamadı. Silinmiş ya da gizli olabilir." } };
+  if (check === "kapali") return { error: { field: "video", error: "Bu videonun başka sitelerde oynatılması kapalı. YouTube Studio'dan \"Yerleştirmeye izin ver\"i aç." } };
+  return { data: { youtubeId: id, youtubeTitle: check?.title || null } };
+}
+
+async function productFields(form: FormData): Promise<{ error: ActionState } | { data: ProductData }> {
   const name = text(form.get("name"), 120);
   const category = String(form.get("category")) as ProductCategory;
   const price = parseLira(form.get("price"));
   if (name.length < 2) return { error: { field: "name", error: "Ürün adını yaz." } };
   if (!productCategory.enumValues.includes(category)) return { error: { field: "category", error: "Kategori seç." } };
   if (price === undefined) return { error: { field: "price", error: "Fiyatı TL olarak yaz (ör. 180 ya da 49,90)." } };
+  const video = await videoFields(form);
+  if ("error" in video) return video;
   return {
     data: {
+      ...video.data,
       name,
       category,
       material: text(form.get("material"), 80) || null,
@@ -55,7 +81,7 @@ function productFields(form: FormData): { error: ActionState } | { data: { name:
 
 export async function createProduct(_prev: ActionState, form: FormData): Promise<ActionState> {
   await requireAdmin();
-  const f = productFields(form);
+  const f = await productFields(form);
   if ("error" in f) return f.error;
   const db = await getDb();
   const optionNames = optionNamesFrom(form.get("optionNames"));
@@ -77,7 +103,7 @@ export async function createProduct(_prev: ActionState, form: FormData): Promise
 export async function updateProduct(_prev: ActionState, form: FormData): Promise<ActionState> {
   await requireAdmin();
   const id = String(form.get("id"));
-  const f = productFields(form);
+  const f = await productFields(form);
   if ("error" in f) return f.error;
   const db = await getDb();
   const set: Partial<typeof schema.products.$inferInsert> = { ...f.data };

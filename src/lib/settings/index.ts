@@ -94,6 +94,8 @@ export async function getActiveProducts(): Promise<ShopProduct[]> {
         sortOrder: i,
         createdAt: new Date(0),
         ...p,
+        youtubeId: p.youtubeId ?? null,
+        youtubeTitle: p.youtubeTitle ?? null,
       };
       // DB yokken satış yapılamaz: varyantlar stoksuz gösterilir
       const variants = (DEFAULT_VARIANTS[p.slug] ?? []).map((v, j) => ({

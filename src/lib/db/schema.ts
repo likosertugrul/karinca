@@ -99,6 +99,10 @@ export const products = pgTable("products", {
   optionNames: text("option_names").array().default([]).notNull(),
   /** Taban fiyat, kuruş. Varyantın kendi fiyatı yoksa bu geçerli. null = fiyat henüz girilmedi */
   priceKurus: integer("price_kurus"),
+  /** Ürünü anlatan YouTube videosu (yalnızca 11 karakterlik kimlik). null = video yok */
+  youtubeId: text("youtube_id"),
+  /** Kaydederken YouTube'dan okunan başlık; oynatıcının adı olarak kullanılır */
+  youtubeTitle: text("youtube_title"),
   active: boolean("active").default(true).notNull(),
   sortOrder: integer("sort_order").default(0).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),

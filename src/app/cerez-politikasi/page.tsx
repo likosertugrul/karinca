@@ -37,6 +37,11 @@ export default function CerezPage() {
         </table>
       </div>
       <p>
+        Bazı ürün sayfalarında YouTube videosu var. Video sen oynat düğmesine basana kadar yüklenmez, YouTube&apos;a bağlanılmaz;
+        yalnızca kapak resmi gösterilir. Oynattığında video YouTube&apos;un çerezsiz oynatıcısından (youtube-nocookie.com) açılır. Bu
+        durumda YouTube kendi gizlilik kurallarına göre tarayıcına kayıt bırakabilir.
+      </p>
+      <p>
         Sepet ve ödeme eklendiğinde bunlar için gereken zorunlu kayıtlar da bu listeye eklenecek. İleride istatistik çerezi kullanmak
         istersek önce onayını isteyeceğiz.
       </p>

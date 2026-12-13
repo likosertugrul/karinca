@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { JewelryGlyph } from "@/components/brand/jewelry-glyph";
+import { YouTubeVideo } from "@/components/media/youtube-video";
 import { buttonVariants } from "@/components/ui/button";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { formatPrice } from "@/lib/money";
@@ -210,6 +211,13 @@ export function ProductView({
             <li key={n}>{n}</li>
           ))}
         </ul>
+
+        {product.youtubeId && (
+          <section className="mt-10">
+            <h2 className="mb-3 font-mono text-[0.7rem] tracking-[0.12em] text-krom uppercase">Videoda</h2>
+            <YouTubeVideo id={product.youtubeId} title={product.youtubeTitle} />
+          </section>
+        )}
 
         {booking && (
           <Link

@@ -7,6 +7,7 @@ import { priceRange } from "@/lib/shop/types";
 import { FavoriteButton } from "./favorite-button";
 
 export type CardProduct = Pick<Product, "id" | "slug" | "name" | "category" | "material" | "priceKurus"> & {
+  youtubeId?: string | null;
   fromPriceKurus?: number | null;
   maxPriceKurus?: number | null;
   stock?: number;
@@ -30,6 +31,14 @@ export function ProductCard({ product }: { product: CardProduct }) {
         <span className="absolute top-3 left-3 font-mono text-[0.7rem] text-krom">{CATEGORY_LABELS[product.category]}</span>
         {soldOut && (
           <span className="absolute bottom-3 left-3 rounded-[2px] bg-murekkep/80 px-2 py-0.5 font-mono text-[0.65rem] text-kemik/80">tükendi</span>
+        )}
+        {product.youtubeId && (
+          <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-[2px] bg-murekkep/80 px-2 py-0.5 font-mono text-[0.65rem] text-kemik/85">
+            <svg aria-hidden viewBox="0 0 24 24" className="size-2.5 text-stencil-ink" fill="currentColor">
+              <path d="M7 4.5v15l12.5-7.5z" />
+            </svg>
+            videolu
+          </span>
         )}
         <FavoriteButton productId={product.id} productName={product.name} />
       </div>

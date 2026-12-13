@@ -50,6 +50,13 @@
       "when": 1797096989919,
       "tag": "0006_uploads",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797204070658,
+      "tag": "0007_product_video",
+      "breakpoints": true
     }
   ]
 }

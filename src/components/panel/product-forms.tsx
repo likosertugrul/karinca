@@ -15,6 +15,7 @@ import {
   updateVariant,
 } from "@/app/panel/magaza/actions";
 import { liraInput } from "@/lib/panel/form";
+import { youTubeWatchUrl } from "@/lib/youtube";
 import type { Product, ProductVariant } from "@/lib/db/schema";
 import { CATEGORY_LABELS } from "@/lib/settings/default-products";
 import { cn } from "@/lib/utils";
@@ -46,6 +47,31 @@ function CategorySelect({ defaultValue, error }: { defaultValue?: string; error?
       </select>
       {error && <p className="mt-1.5 text-sm font-medium text-pas-koyu">{error}</p>}
     </div>
+  );
+}
+
+/** YouTube bağlantısı. Kaydedilince ürün sayfasında oynatıcı olarak çıkar; boşaltılırsa kalkar. */
+function VideoField({ id, title, error }: { id?: string | null; title?: string | null; error?: string }) {
+  return (
+    <Field
+      label="YouTube videosu"
+      name="video"
+      type="url"
+      inputMode="url"
+      defaultValue={id ? youTubeWatchUrl(id) : ""}
+      placeholder="https://youtu.be/…"
+      error={error}
+      hint={
+        id ? (
+          <>
+            Ürün sayfasında gösteriliyor
+            {title ? <>: <span className="text-murekkep">{title}</span></> : null}. Kaldırmak için alanı boşalt.
+          </>
+        ) : (
+          "Ürünü anlattığın bir video varsa bağlantısını yapıştır, ürün sayfasında oynatılır."
+        )
+      }
+    />
   );
 }
 
@@ -90,6 +116,7 @@ export function NewProductForm() {
         <Field label="Stok (adet)" name="stock" type="number" inputMode="numeric" min={0} defaultValue={0} error={f.err("stock")} />
       )}
       <TextAreaField label="Açıklama" name="description" rows={3} maxLength={2000} placeholder="Ne için uygun, nasıl takılır…" />
+      <VideoField error={f.err("video")} />
       <SaveButton pending={f.pending} busy="Ekleniyor…">
         Ürünü ekle
       </SaveButton>
@@ -126,6 +153,7 @@ export function ProductForm({ product, lockOptions }: { product: Product; lockOp
         <Field label="Seçenek adları" name="optionNames" defaultValue={product.optionNames.join(", ")} hint="Virgülle ayır. Boş bırakırsan tek tip ürün olur." />
       )}
       <TextAreaField label="Açıklama" name="description" rows={4} maxLength={2000} defaultValue={product.description ?? ""} />
+      <VideoField id={product.youtubeId} title={product.youtubeTitle} error={f.err("video")} />
       <SaveButton pending={f.pending} />
     </form>
   );
